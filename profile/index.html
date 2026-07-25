@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Portfolio of Dharshan P - Software Developer, MCA Student, Java Developer, and Web Developer. Showcase of projects, education, technical skills, and achievements.">
+    <meta name="keywords" content="Dharshan P, Portfolio, Software Developer, MCA Student, Java Developer, Web Developer, Kumarasamy College of Engineering, Tamil Nadu, India">
+    <meta name="author" content="Dharshan P">
+    <title>Dharshan P | Software Developer & MCA Student Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Loading Preloader -->
+    <div id="preloader">
+        <video id="preloader-background-video" autoplay loop muted playsinline>
+            <source src="http://googleusercontent.com/generated_video_content/2363401756952731542" type="video/mp4">
+            <source src="assets/hacker.mp4" type="video/mp4">
+        </video>
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <span>DHARSHAN P</span>
+            </div>
+            <div class="preloader-bar">
+                <div class="preloader-progress" id="preloader-progress-bar"></div>
+            </div>
+            <div class="preloader-status" id="preloader-status-text">INITIALIZING CORE PARADIGMS...</div>
+            <div class="preloader-percentage" id="preloader-percentage-text">0%</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor Glow Effects (Hidden on Touch devices) -->
+    <div id="cursor-glow"></div>
+    <div id="cursor-dot"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress-container">
+        <div id="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Sticky Header / Navbar -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" id="nav-logo">
+                <span class="logo-symbol">&lt;</span>Dharshan<span class="logo-accent">.P</span><span class="logo-symbol">/&gt;</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" id="link-home">Home</a></li>
+                    <li><a href="#about" class="nav-link" id="link-about">About</a></li>
+                    <li><a href="#education" class="nav-link" id="link-education">Education</a></li>
+                    <li><a href="#skills" class="nav-link" id="link-skills">Skills</a></li>
+                    <li><a href="#projects" class="nav-link" id="link-projects">Projects</a></li>
+                    <li><a href="#contact" class="nav-link" id="link-contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Dark/Light Theme Toggle Button -->
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle light/dark theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="mobile-menu-toggle" aria-label="Open mobile menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Canvas for Hero Particles -->
+    <canvas id="hero-particles"></canvas>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- 1. Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-container container">
+                <div class="hero-content">
+                    <span class="hero-greeting reveal-item">Hello, I'm</span>
+                    <h1 class="hero-name reveal-item">DHARSHAN P</h1>
+                    <div class="hero-title-container reveal-item">
+                        <span class="hero-profession-prefix">I am a </span>
+                        <span class="typing-text" id="typing-profession"></span>
+                    </div>
+                    <p class="hero-description reveal-item">
+                        Aspiring Software Engineer and MCA Student specialized in developing clean, modern web applications and robust Java solutions. Focused on solving complex data structure challenges and building impactful software.
+                    </p>
+                    
+                    <div class="hero-buttons reveal-item">
+                        <!-- Simulated Resume Download -->
+                        <a href="assets/Dharshan_P_Resume.txt" download class="btn btn-primary magnetic" id="hero-download-resume">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                        </a>
+                        <a href="#projects" class="btn btn-secondary magnetic" id="hero-view-projects">
+                            View Projects
+                        </a>
+                        <a href="#contact" class="btn btn-outline magnetic" id="hero-contact-me">
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <div class="hero-socials reveal-item">
+                        <a href="https://www.linkedin.com/in/p-dharshan" target="_blank" rel="noopener noreferrer" class="social-icon magnetic" aria-label="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon magnetic" aria-label="GitHub Profile">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="mailto:pdharshanmca@gmail.com" class="social-icon magnetic" aria-label="Send Email">
+                            <i class="fa-regular fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-avatar-area reveal-item">
+                    <div class="avatar-card-wrapper">
+                        <div class="avatar-card-glow"></div>
+                        <div class="avatar-card">
+                            <img src="assets/developer_avatar.png" alt="Dharshan P - Software Developer Avatar" class="avatar-img">
+                            <div class="tech-tag tag-1"><i class="fa-brands fa-java"></i> Java</div>
+                            <div class="tech-tag tag-2"><i class="fa-brands fa-html5"></i> Web</div>
+                            <div class="tech-tag tag-3"><i class="fa-solid fa-code"></i> DSA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#about" class="scroll-down-indicator" aria-label="Scroll to About Me section">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="arrow-icon">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </span>
+            </a>
+        </section>
+
+        <!-- 2. About Me Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Get To Know Me</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-text-content reveal-item">
+                        <h3 class="about-greeting">I'm Dharshan P, a passionate technologist & student.</h3>
+                        <p>
+                            I am currently pursuing my <strong>Master of Computer Applications (MCA)</strong>. I am highly passionate about Software Development, Java Programming, Web Development, Data Structures & Algorithms, and Database Management Systems.
+                        </p>
+                        <p>
+                            I enjoy designing and building practical software solutions that solve real-world problems. Throughout my academic journey, I have had the privilege to serve as a <strong>Team Leader</strong> on multiple projects, which has sharpened my coordination, technical execution, and collaborative development skills.
+                        </p>
+                        <p>
+                            My long-term career goal is to become an exceptional Software Engineer by contributing innovative, scalable solutions while continually adapting and learning new technical methodologies.
+                        </p>
+                    </div>
+
+                    <div class="about-details-card reveal-item">
+                        <div class="profile-card-header">
+                            <div class="card-avatar-placeholder">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div class="card-avatar-text">
+                                <h4>Quick Details</h4>
+                                <p>Student Profile Card</p>
+                            </div>
+                        </div>
+                        <ul class="profile-details-list">
+                            <li>
+                                <span class="detail-label"><i class="fa-regular fa-user"></i> Name:</span>
+                                <span class="detail-value">Dharshan P</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-book-open"></i> Education:</span>
+                                <span class="detail-value">Master of Computer Applications (Pursuing)</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-university"></i> College:</span>
+                                <span class="detail-value">M. Kumarasamy College of Engineering</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Location:</span>
+                                <span class="detail-value">Tamil Nadu, India</span>
+                            </li>
+                            <li>
+                                <span class="detail-label"><i class="fa-solid fa-language"></i> Languages:</span>
+                                <span class="detail-value">English, Tamil</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Education Timeline Section -->
+        <section id="education" class="education-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Academic Journey</span>
+                    <h2 class="section-title">Education Timeline</h2>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <!-- Timeline Item 1 (MCA) -->
+                    <div class="timeline-item reveal-item left">
+                        <div class="timeline-dot"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">2025 – 2027</span>
+                            <h3 class="timeline-degree">Master of Computer Applications (MCA)</h3>
+                            <h4 class="timeline-institution">M. Kumarasamy College of Engineering</h4>
+                            <p class="timeline-status-badge">Pursuing</p>
+                            <p class="timeline-details">Specializing in Advanced Software Paradigms, Java Programming, DBMS, Algorithms, and Enterprise Applications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 (BCA) -->
+                    <div class="timeline-item reveal-item right">
+                        <div class="timeline-dot"><i class="fa-solid fa-certificate"></i></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">Completed in 2025</span>
+                            <h3 class="timeline-degree">Bachelor of Computer Applications (BCA)</h3>
+                            <h4 class="timeline-institution">Bishop Heber College</h4>
+                            <p class="timeline-grade">Score: <strong>80.01%</strong></p>
+                            <p class="timeline-details">Acquired core principles of computer systems, object-oriented concepts, software development lifecycle, and scripting technologies.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 (HSC) -->
+                    <div class="timeline-item reveal-item left">
+                        <div class="timeline-dot"><i class="fa-solid fa-school"></i></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">Secondary High School</span>
+                            <h3 class="timeline-degree">Higher Secondary Certificate (HSC)</h3>
+                            <h4 class="timeline-institution">Little Angels Higher Secondary School</h4>
+                            <p class="timeline-grade">Score: <strong>72.83%</strong></p>
+                            <p class="timeline-details">Focused studies in Physics, Chemistry, Computer Science, and Mathematics.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 4 (SSLC) -->
+                    <div class="timeline-item reveal-item right">
+                        <div class="timeline-dot"><i class="fa-solid fa-award"></i></div>
+                        <div class="timeline-card">
+                            <span class="timeline-date">Secondary School</span>
+                            <h3 class="timeline-degree">Secondary School Leaving Certificate (SSLC)</h3>
+                            <h4 class="timeline-institution">Dr. G.V.N Matric School</h4>
+                            <p class="timeline-grade">Score: <strong>95.4%</strong></p>
+                            <p class="timeline-details">Completed general secondary education with outstanding marks, securing a strong foundational base in analytical thinking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Technical Skills Section -->
+        <section id="skills" class="skills-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">What I Know</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                </div>
+
+                <div class="skills-grid">
+                    
+                    <!-- Programming Skills -->
+                    <div class="skills-category-card reveal-item">
+                        <h3 class="skills-cat-title"><i class="fa-solid fa-code"></i> Programming</h3>
+                        <div class="circular-skills-container">
+                            
+                            <!-- Skill: Java -->
+                            <div class="skill-circle-item" data-percent="85">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-java"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">Java</span>
+                            </div>
+
+                            <!-- Skill: C -->
+                            <div class="skill-circle-item" data-percent="80">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-c"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">C</span>
+                            </div>
+
+                            <!-- Skill: Python -->
+                            <div class="skill-circle-item" data-percent="70">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-python"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">Python</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Core Subjects -->
+                    <div class="skills-category-card reveal-item">
+                        <h3 class="skills-cat-title"><i class="fa-solid fa-brain"></i> Core Subjects</h3>
+                        <div class="circular-skills-container">
+                            
+                            <!-- Skill: DSA -->
+                            <div class="skill-circle-item" data-percent="75">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-dsa"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">Data Structures & Algorithms</span>
+                            </div>
+
+                            <!-- Skill: DBMS -->
+                            <div class="skill-circle-item" data-percent="80">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-dbms"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">Database Management Systems</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Web Development -->
+                    <div class="skills-category-card reveal-item">
+                        <h3 class="skills-cat-title"><i class="fa-solid fa-laptop-code"></i> Web Development</h3>
+                        <div class="circular-skills-container">
+                            
+                            <!-- Skill: Web Dev -->
+                            <div class="skill-circle-item" data-percent="85">
+                                <div class="circle-box">
+                                    <svg class="skill-svg" viewBox="0 0 100 100">
+                                        <circle class="bg-circle" cx="50" cy="50" r="40"></circle>
+                                        <circle class="progress-circle" cx="50" cy="50" r="40" id="circle-webdev"></circle>
+                                    </svg>
+                                    <div class="percent-label">
+                                        <span class="num">0</span>%
+                                    </div>
+                                </div>
+                                <span class="skill-name">Website Development</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Soft Skills Section -->
+        <section id="soft-skills" class="soft-skills-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Personal Traits</span>
+                    <h2 class="section-title">Soft Skills</h2>
+                </div>
+
+                <div class="soft-skills-grid">
+                    
+                    <!-- Card 1: Team Management -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-cyan">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3>Team Management</h3>
+                        <p>Experienced in coordinating group tasks, allocating sub-activities, and keeping team goals aligned in academic settings.</p>
+                    </div>
+
+                    <!-- Card 2: Leadership -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-blue">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3>Leadership</h3>
+                        <p>Managed project development teams, taking responsibility for delivery timelines and resolving group conflicts.</p>
+                    </div>
+
+                    <!-- Card 3: Time Management -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-purple">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <h3>Time Management</h3>
+                        <p>Ensuring balanced priorities between MCA academics, technical self-learning, and project development.</p>
+                    </div>
+
+                    <!-- Card 4: Problem Solving -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-magenta">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <h3>Problem Solving</h3>
+                        <p>Enjoy analyzing complex code structures and finding logical, efficient solutions for academic challenges.</p>
+                    </div>
+
+                    <!-- Card 5: Communication -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-teal">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <h3>Communication</h3>
+                        <p>Adept at presenting ideas clearly in English and Tamil, facilitating alignment and smooth cooperation.</p>
+                    </div>
+
+                    <!-- Card 6: Quick Learning -->
+                    <div class="soft-skill-card reveal-item">
+                        <div class="soft-skill-icon glow-yellow">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3>Quick Learning</h3>
+                        <p>Ability to grasp new technology frameworks, languages, and systems with enthusiasm and rapid application.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 6. Projects Section -->
+        <section id="projects" class="projects-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">My Works</span>
+                    <h2 class="section-title">Projects</h2>
+                </div>
+
+                <div class="projects-grid">
+                    
+                    <!-- Project 1 Card -->
+                    <div class="project-card reveal-item" id="project-card-1" data-project-id="1">
+                        <div class="project-image-container">
+                            <div class="project-overlay"></div>
+                            <div class="project-icon-indicator">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="project-badge">Internet of Things</h3>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title-text">IoT-Based Vehicle Load Monitoring & Accident Preventing System on Bridge</h3>
+                            <div class="project-meta-row">
+                                <span><strong>Role:</strong> Team Leader & Developer</span>
+                                <span><strong>Size:</strong> 3 Members</span>
+                            </div>
+                            <p class="project-short-desc">
+                                A sensor-integrated monitoring system that checks bridge loads and warns authorities of safety threats.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>IoT</span>
+                                <span>Embedded Systems</span>
+                                <span>Sensors</span>
+                            </div>
+                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="1" id="project-btn-1">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 Card -->
+                    <div class="project-card reveal-item" id="project-card-2" data-project-id="2">
+                        <div class="project-image-container web-dev-bg">
+                            <div class="project-overlay"></div>
+                            <div class="project-icon-indicator">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <h3 class="project-badge">Website Development</h3>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title-text">EduEvolve: Feedback-Driven Student Portal</h3>
+                            <div class="project-meta-row">
+                                <span><strong>Role:</strong> Team Leader & Developer</span>
+                                <span><strong>Size:</strong> 9 Members</span>
+                            </div>
+                            <p class="project-short-desc">
+                                A web portal collecting and evaluating student feedback to drive continuous academic improvements.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>Database</span>
+                            </div>
+                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="2" id="project-btn-2">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 Card -->
+                    <div class="project-card reveal-item" id="project-card-3" data-project-id="3">
+                        <div class="project-image-container web-dev-bg">
+                            <div class="project-overlay"></div>
+                            <div class="project-icon-indicator">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <h3 class="project-badge">Full Stack Web Application</h3>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title-text">WAYFARE – Smart Trip Planner</h3>
+                            <div class="project-meta-row">
+                                <span><strong>Role:</strong> Full Stack Developer</span>
+                                <span><strong>Type:</strong> Academic Team Project</span>
+                            </div>
+                            <p class="project-short-desc">
+                                A modern full-stack travel planner platform to explore destinations, book travel packages, and manage trips securely.
+                            </p>
+                            <div class="project-tech-stack">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Flask</span>
+                                <span>SQLite</span>
+                            </div>
+                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="3" id="project-btn-3">
+                                View Details <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Certifications Section -->
+        <section id="certifications" class="certifications-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Credentials</span>
+                    <h2 class="section-title">Certifications</h2>
+                </div>
+
+                <div class="certifications-grid">
+                    
+                    <!-- Cert 1: SQL Basics -->
+                    <div class="cert-card reveal-item">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>SQL Basics</h3>
+                            <p>Demonstrated foundation in relational query operations, tables, triggers, and joints.</p>
+                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 2: Java Basics -->
+                    <div class="cert-card reveal-item">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-brands fa-java"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Java Basics</h3>
+                            <p>Validation of object-oriented syntax, packages, error handling, and class designs.</p>
+                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 3: Microsoft Excel Basics -->
+                    <div class="cert-card reveal-item">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-regular fa-file-excel"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Microsoft Excel Basics</h3>
+                            <p>Proficiency in formulas, tabular statistics, pivot charts, and data sorting methods.</p>
+                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
+                        </div>
+                    </div>
+
+                    <!-- Cert 4: Typewriting English (Junior) -->
+                    <div class="cert-card reveal-item">
+                        <div class="cert-icon-wrapper">
+                            <i class="fa-solid fa-keyboard"></i>
+                        </div>
+                        <div class="cert-content">
+                            <h3>Typewriting English (Junior)</h3>
+                            <p>Certified typing skill representing accuracy, consistent typing flow, and speed.</p>
+                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Achievements Section -->
+        <section id="achievements" class="achievements-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Proud Moments</span>
+                    <h2 class="section-title">Achievements</h2>
+                </div>
+
+                <div class="achievements-grid">
+                    
+                    <!-- Achievement 1 -->
+                    <div class="achievement-card reveal-item">
+                        <div class="achievement-icon">
+                            <i class="fa-solid fa-medal animate-bounce"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Team Leader in Multiple Academic Projects</h3>
+                            <p>Assumed organizational oversight and coordination responsibilities for projects involving team sizes of 3 up to 9 members, successfully delivering project solutions on-time.</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2 -->
+                    <div class="achievement-card reveal-item">
+                        <div class="achievement-icon">
+                            <i class="fa-solid fa-star animate-pulse"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Strong Academic Performance</h3>
+                            <p>Graduated BCA with 80.01% and scored 95.4% in SSLC, demonstrating high diligence, analytical skills, and logical reasoning capabilities throughout school and college.</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 3 -->
+                    <div class="achievement-card reveal-item">
+                        <div class="achievement-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h3>MCA Student</h3>
+                            <p>Pursuing Master of Computer Applications from a prestigious college, focusing on expanding technical depth in advanced algorithms, database engines, and software architecture.</p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 4 -->
+                    <div class="achievement-card reveal-item">
+                        <div class="achievement-icon">
+                            <i class="fa-solid fa-arrows-spin animate-spin-slow"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h3>Continuous Learner</h3>
+                            <p>Consistently updating knowledge by building individual projects, working through online coding problems, and studying the latest technology trends.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Statistics Section -->
+        <section id="statistics" class="statistics-section section-padding">
+            <div class="container">
+                <div class="stats-grid">
+                    
+                    <!-- Stat 1 -->
+                    <div class="stat-card reveal-item">
+                        <div class="stat-icon-glow bg-blue"></div>
+                        <div class="stat-content">
+                            <div class="stat-value"><span class="counter" data-target="3">0</span>+</div>
+                            <div class="stat-label">Major Projects</div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="stat-card reveal-item">
+                        <div class="stat-icon-glow bg-cyan"></div>
+                        <div class="stat-content">
+                            <div class="stat-value"><span class="counter" data-target="4">0</span>+</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 3 -->
+                    <div class="stat-card reveal-item">
+                        <div class="stat-icon-glow bg-purple"></div>
+                        <div class="stat-content">
+                            <div class="stat-value"><span class="counter" data-target="3">0</span>+</div>
+                            <div class="stat-label">Programming Languages</div>
+                        </div>
+                    </div>
+
+                    <!-- Stat 4 -->
+                    <div class="stat-card reveal-item">
+                        <div class="stat-icon-glow bg-magenta"></div>
+                        <div class="stat-content">
+                            <div class="stat-value"><span class="counter" data-target="100">0</span>%</div>
+                            <div class="stat-label">Dedication</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Contact Section -->
+        <section id="contact" class="contact-section section-padding">
+            <div class="container">
+                <div class="section-title-wrapper">
+                    <span class="section-subtitle">Reach Out</span>
+                    <h2 class="section-title">Contact</h2>
+                </div>
+
+                <div class="contact-grid">
+                    
+                    <!-- Contact Details & Map -->
+                    <div class="contact-info-wrapper reveal-item">
+                        <div class="contact-details-card">
+                            <h3>Contact Information</h3>
+                            <p class="contact-intro-text">Feel free to connect for internships, academic projects, or job opportunities. I will get back to you as soon as possible.</p>
+                            
+                            <div class="contact-details-list">
+                                <div class="contact-item-row">
+                                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                    <div class="contact-text">
+                                        <span>Phone</span>
+                                        <a href="tel:+918248611194">+91 8248611194</a>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item-row">
+                                    <div class="contact-icon"><i class="fa-regular fa-envelope"></i></div>
+                                    <div class="contact-text">
+                                        <span>Email</span>
+                                        <a href="mailto:pdharshanmca@gmail.com">pdharshanmca@gmail.com</a>
+                                    </div>
+                                </div>
+
+                                <div class="contact-item-row">
+                                    <div class="contact-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+                                    <div class="contact-text">
+                                        <span>LinkedIn</span>
+                                        <a href="https://www.linkedin.com/in/p-dharshan" target="_blank" rel="noopener noreferrer">linkedin.com/in/p-dharshan</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map Block Placeholder -->
+                        <div class="map-container">
+                            <div class="map-overlay">
+                                <div class="map-marker-glow"></div>
+                                <div class="map-badge"><i class="fa-solid fa-location-dot"></i> Tamil Nadu, India</div>
+                            </div>
+                            <!-- Styled SVG Mockup Map for premium presentation -->
+                            <svg class="svg-map-mockup" viewBox="0 0 400 200">
+                                <rect width="100%" height="100%" fill="var(--bg-main)" opacity="0.3"></rect>
+                                <!-- Grid Lines -->
+                                <path d="M 0,40 L 400,40 M 0,80 L 400,80 M 0,120 L 400,120 M 0,160 L 400,160" stroke="var(--border-color)" stroke-width="1"></path>
+                                <path d="M 80,0 L 80,200 M 160,0 L 160,200 M 240,0 L 240,200 M 320,0 L 320,200" stroke="var(--border-color)" stroke-width="1"></path>
+                                <!-- Curved roads -->
+                                <path d="M -10,100 Q 150,50 410,120" fill="none" stroke="var(--primary)" stroke-width="4" opacity="0.2"></path>
+                                <path d="M 120,-10 Q 200,100 280,210" fill="none" stroke="var(--accent)" stroke-width="3" opacity="0.15"></path>
+                                <!-- Area blobs representing regions -->
+                                <circle cx="200" cy="90" r="45" fill="var(--secondary)" opacity="0.08"></circle>
+                                <!-- Location Pin -->
+                                <g transform="translate(200, 90)">
+                                    <circle cx="0" cy="0" r="10" fill="var(--secondary)" opacity="0.4" class="map-pulse"></circle>
+                                    <path d="M0 -15 C -6 -15, -10 -11, -10 -5 C -10 2, 0 15, 0 15 C 0 15, 10 2, 10 -5 C 10 -11, 6 -15, 0 -15 Z" fill="var(--accent)"></path>
+                                    <circle cx="0" cy="-5" r="4" fill="white"></circle>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="contact-form-wrapper reveal-item">
+                        <form id="contact-form" class="contact-form" novalidate>
+                            <h3>Send a Message</h3>
+                            
+                            <div class="form-group">
+                                <label for="form-name">Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-user input-icon"></i>
+                                    <input type="text" id="form-name" name="name" placeholder="John Doe" required>
+                                </div>
+                                <span class="error-msg" id="error-name">Name is required</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-email">Email</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-envelope input-icon"></i>
+                                    <input type="email" id="form-email" name="email" placeholder="johndoe@example.com" required>
+                                </div>
+                                <span class="error-msg" id="error-email">Valid email is required</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-subject">Subject</label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-bookmark input-icon"></i>
+                                    <input type="text" id="form-subject" name="subject" placeholder="Project Inquiry" required>
+                                </div>
+                                <span class="error-msg" id="error-subject">Subject is required</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="form-message">Message</label>
+                                <div class="input-wrapper">
+                                    <textarea id="form-message" name="message" rows="5" placeholder="Hi Dharshan, I'd like to work with you on..." required></textarea>
+                                </div>
+                                <span class="error-msg" id="error-message">Message cannot be empty</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit magnetic" id="btn-submit-contact">
+                                <span class="btn-text">Send Message</span>
+                                <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 11. Footer Section -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="footer-logo">DHARSHAN P</a>
+                <p class="footer-tagline">Building Software That Creates Impact.</p>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/p-dharshan" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:pdharshanmca@gmail.com" aria-label="Send Email"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dharshan P. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top-btn" aria-label="Scroll back to top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details modal">&times;</button>
+            <div class="modal-body" id="modal-body-content">
+                <!-- Content gets dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Success Modal -->
+    <div id="success-modal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-card success-card">
+            <div class="success-icon-wrapper">
+                <div class="success-icon-bg">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <h3>Message Sent Successfully!</h3>
+            <p>Thank you for reaching out. Dharshan will review your message and get in touch with you shortly.</p>
+            <button class="btn btn-primary success-close-btn" id="success-close-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Custom Script File -->
+    <script src="js/main.js"></script>
+</body>
+</html>
