@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome (Local File)",
+            "file": "${workspaceFolder}/index.html"
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome (http://localhost:8080)",
+            "url": "http://localhost:8080",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "Start Local Server"
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Start Node Server (server.js)",
+            "program": "${workspaceFolder}/server.js"
+        }
+    ]
+}

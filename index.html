@@ -24,7 +24,6 @@
     <!-- Loading Preloader -->
     <div id="preloader">
         <video id="preloader-background-video" autoplay loop muted playsinline>
-            <source src="http://googleusercontent.com/generated_video_content/2363401756952731542" type="video/mp4">
             <source src="assets/hacker.mp4" type="video/mp4">
         </video>
         <div class="preloader-content">
@@ -62,6 +61,7 @@
                     <li><a href="#education" class="nav-link" id="link-education">Education</a></li>
                     <li><a href="#skills" class="nav-link" id="link-skills">Skills</a></li>
                     <li><a href="#projects" class="nav-link" id="link-projects">Projects</a></li>
+                    <li><a href="#certifications" class="nav-link" id="link-certifications">Certificates</a></li>
                     <li><a href="#contact" class="nav-link" id="link-contact">Contact</a></li>
                 </ul>
             </nav>
@@ -132,7 +132,7 @@
                     <div class="avatar-card-wrapper">
                         <div class="avatar-card-glow"></div>
                         <div class="avatar-card">
-                            <img src="assets/developer_avatar.png" alt="Dharshan P - Software Developer Avatar" class="avatar-img">
+                            <img src="assets/developer_avatar.jpg" alt="Dharshan P - Software Developer Avatar" class="avatar-img">
                             <div class="tech-tag tag-1"><i class="fa-brands fa-java"></i> Java</div>
                             <div class="tech-tag tag-2"><i class="fa-brands fa-html5"></i> Web</div>
                             <div class="tech-tag tag-3"><i class="fa-solid fa-code"></i> DSA</div>
@@ -468,102 +468,66 @@
         <section id="projects" class="projects-section section-padding">
             <div class="container">
                 <div class="section-title-wrapper">
-                    <span class="section-subtitle">My Works</span>
+                    <span class="section-subtitle">Featured Works & Open Source</span>
                     <h2 class="section-title">Projects</h2>
+                    <p class="section-lead-text">
+                        A real-time showcase of my software engineering projects, machine learning models, Android applications, and full-stack web platforms synchronized with GitHub.
+                    </p>
                 </div>
 
-                <div class="projects-grid">
-                    
-                    <!-- Project 1 Card -->
-                    <div class="project-card reveal-item" id="project-card-1" data-project-id="1">
-                        <div class="project-image-container">
-                            <div class="project-overlay"></div>
-                            <div class="project-icon-indicator">
-                                <i class="fa-solid fa-microchip"></i>
-                            </div>
-                            <h3 class="project-badge">Internet of Things</h3>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title-text">IoT-Based Vehicle Load Monitoring & Accident Preventing System on Bridge</h3>
-                            <div class="project-meta-row">
-                                <span><strong>Role:</strong> Team Leader & Developer</span>
-                                <span><strong>Size:</strong> 3 Members</span>
-                            </div>
-                            <p class="project-short-desc">
-                                A sensor-integrated monitoring system that checks bridge loads and warns authorities of safety threats.
-                            </p>
-                            <div class="project-tech-stack">
-                                <span>IoT</span>
-                                <span>Embedded Systems</span>
-                                <span>Sensors</span>
-                            </div>
-                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="1" id="project-btn-1">
-                                View Details <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
+                <!-- Projects Controls: Search & Category Filter Pills -->
+                <div class="projects-controls-wrapper reveal-item">
+                    <!-- Project Search Box -->
+                    <div class="project-search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="project-search-input" placeholder="Search projects by title, language, or tech stack (e.g. Kotlin, React, Python, Flask, Taxi, SIH)..." aria-label="Search projects">
+                        <button type="button" id="project-search-clear" class="search-clear-btn" aria-label="Clear search" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
                     </div>
 
-                    <!-- Project 2 Card -->
-                    <div class="project-card reveal-item" id="project-card-2" data-project-id="2">
-                        <div class="project-image-container web-dev-bg">
-                            <div class="project-overlay"></div>
-                            <div class="project-icon-indicator">
-                                <i class="fa-solid fa-globe"></i>
-                            </div>
-                            <h3 class="project-badge">Website Development</h3>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title-text">EduEvolve: Feedback-Driven Student Portal</h3>
-                            <div class="project-meta-row">
-                                <span><strong>Role:</strong> Team Leader & Developer</span>
-                                <span><strong>Size:</strong> 9 Members</span>
-                            </div>
-                            <p class="project-short-desc">
-                                A web portal collecting and evaluating student feedback to drive continuous academic improvements.
-                            </p>
-                            <div class="project-tech-stack">
-                                <span>HTML</span>
-                                <span>CSS</span>
-                                <span>JavaScript</span>
-                                <span>Database</span>
-                            </div>
-                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="2" id="project-btn-2">
-                                View Details <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
+                    <!-- Category Filter Pills -->
+                    <div class="project-filter-pills" role="tablist" aria-label="Filter projects by category">
+                        <button class="project-filter-btn active" data-category="all" role="tab" aria-selected="true">
+                            <span>All</span> <span class="filter-count" id="proj-count-all">8</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="ai-ml" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-brain"></i> <span>AI & Machine Learning</span> <span class="filter-count" id="proj-count-ai-ml">1</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="fullstack" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-layer-group"></i> <span>Full Stack Dev</span> <span class="filter-count" id="proj-count-fullstack">3</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="android" role="tab" aria-selected="false">
+                            <i class="fa-brands fa-android"></i> <span>Android Apps</span> <span class="filter-count" id="proj-count-android">2</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="python" role="tab" aria-selected="false">
+                            <i class="fa-brands fa-python"></i> <span>Python Development</span> <span class="filter-count" id="proj-count-python">2</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="java" role="tab" aria-selected="false">
+                            <i class="fa-brands fa-java"></i> <span>Java Development</span> <span class="filter-count" id="proj-count-java">1</span>
+                        </button>
+                        <button class="project-filter-btn" data-category="webdev" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-globe"></i> <span>Web Development</span> <span class="filter-count" id="proj-count-webdev">3</span>
+                        </button>
                     </div>
 
-                    <!-- Project 3 Card -->
-                    <div class="project-card reveal-item" id="project-card-3" data-project-id="3">
-                        <div class="project-image-container web-dev-bg">
-                            <div class="project-overlay"></div>
-                            <div class="project-icon-indicator">
-                                <i class="fa-solid fa-plane-departure"></i>
-                            </div>
-                            <h3 class="project-badge">Full Stack Web Application</h3>
-                        </div>
-                        <div class="project-info">
-                            <h3 class="project-title-text">WAYFARE – Smart Trip Planner</h3>
-                            <div class="project-meta-row">
-                                <span><strong>Role:</strong> Full Stack Developer</span>
-                                <span><strong>Type:</strong> Academic Team Project</span>
-                            </div>
-                            <p class="project-short-desc">
-                                A modern full-stack travel planner platform to explore destinations, book travel packages, and manage trips securely.
-                            </p>
-                            <div class="project-tech-stack">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
-                                <span>JavaScript</span>
-                                <span>Flask</span>
-                                <span>SQLite</span>
-                            </div>
-                            <button class="btn btn-card-details btn-primary modal-trigger magnetic" data-target="3" id="project-btn-3">
-                                View Details <i class="fa-solid fa-arrow-right"></i>
-                            </button>
-                        </div>
+                    <!-- Results Count Bar -->
+                    <div class="project-results-bar">
+                        <span id="project-results-counter">Showing 8 projects</span>
                     </div>
+                </div>
 
+                <!-- Projects Grid Container -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Populated dynamically from GitHub API -->
+                </div>
+
+                <!-- Empty State Message -->
+                <div id="project-empty-state" class="project-empty-state" style="display: none;">
+                    <div class="empty-icon"><i class="fa-brands fa-github"></i></div>
+                    <h3>No Projects Found</h3>
+                    <p>No repositories match your current search or category filter.</p>
+                    <button class="btn btn-primary" id="project-reset-filters-btn">Reset Filters</button>
                 </div>
             </div>
         </section>
@@ -572,60 +536,64 @@
         <section id="certifications" class="certifications-section section-padding">
             <div class="container">
                 <div class="section-title-wrapper">
-                    <span class="section-subtitle">Credentials</span>
+                    <span class="section-subtitle">Credentials & Badges</span>
                     <h2 class="section-title">Certifications</h2>
+                    <p class="section-lead-text">Verified accreditations, cloud certifications, and technical qualifications demonstrating continuous learning and engineering expertise.</p>
                 </div>
 
-                <div class="certifications-grid">
-                    
-                    <!-- Cert 1: SQL Basics -->
-                    <div class="cert-card reveal-item">
-                        <div class="cert-icon-wrapper">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-                        <div class="cert-content">
-                            <h3>SQL Basics</h3>
-                            <p>Demonstrated foundation in relational query operations, tables, triggers, and joints.</p>
-                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
-                        </div>
+                <!-- Certificates Search & Filter Controls -->
+                <div class="cert-controls-wrapper reveal-item">
+                    <!-- Search Input Box -->
+                    <div class="cert-search-box">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="cert-search-input" placeholder="Search certificates by title, issuer, or skill (e.g. AWS, Python, Google, UNICEF)..." aria-label="Search certificates">
+                        <button type="button" id="cert-search-clear" class="search-clear-btn" aria-label="Clear search" style="display: none;">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
                     </div>
 
-                    <!-- Cert 2: Java Basics -->
-                    <div class="cert-card reveal-item">
-                        <div class="cert-icon-wrapper">
-                            <i class="fa-brands fa-java"></i>
-                        </div>
-                        <div class="cert-content">
-                            <h3>Java Basics</h3>
-                            <p>Validation of object-oriented syntax, packages, error handling, and class designs.</p>
-                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
-                        </div>
+                    <!-- Category Filter Buttons -->
+                    <div class="cert-filter-pills" role="tablist" aria-label="Filter certificates by category">
+                        <button class="cert-filter-btn active" data-category="all" role="tab" aria-selected="true">
+                            <span>All</span> <span class="filter-count" id="count-all">10</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="cloud" role="tab" aria-selected="false">
+                            <i class="fa-brands fa-aws"></i> <span>Cloud Computing</span> <span class="filter-count" id="count-cloud">1</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="ai-ml" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> <span>AI & Machine Learning</span> <span class="filter-count" id="count-ai-ml">1</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="programming" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-code"></i> <span>Programming & Dev</span> <span class="filter-count" id="count-programming">2</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="webdev" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-globe"></i> <span>Web Development</span> <span class="filter-count" id="count-webdev">2</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="datascience" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-chart-pie"></i> <span>Data Science</span> <span class="filter-count" id="count-datascience">1</span>
+                        </button>
+                        <button class="cert-filter-btn" data-category="skills" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-user-check"></i> <span>Professional Skills</span> <span class="filter-count" id="count-skills">3</span>
+                        </button>
                     </div>
 
-                    <!-- Cert 3: Microsoft Excel Basics -->
-                    <div class="cert-card reveal-item">
-                        <div class="cert-icon-wrapper">
-                            <i class="fa-regular fa-file-excel"></i>
-                        </div>
-                        <div class="cert-content">
-                            <h3>Microsoft Excel Basics</h3>
-                            <p>Proficiency in formulas, tabular statistics, pivot charts, and data sorting methods.</p>
-                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
-                        </div>
+                    <!-- Live Results Count -->
+                    <div class="cert-results-bar">
+                        <span id="cert-results-counter">Showing 10 certificates</span>
                     </div>
+                </div>
 
-                    <!-- Cert 4: Typewriting English (Junior) -->
-                    <div class="cert-card reveal-item">
-                        <div class="cert-icon-wrapper">
-                            <i class="fa-solid fa-keyboard"></i>
-                        </div>
-                        <div class="cert-content">
-                            <h3>Typewriting English (Junior)</h3>
-                            <p>Certified typing skill representing accuracy, consistent typing flow, and speed.</p>
-                            <span class="cert-verify-tag"><i class="fa-regular fa-circle-check"></i> Verified</span>
-                        </div>
-                    </div>
+                <!-- Certificates Grid -->
+                <div class="certifications-grid" id="certifications-grid">
+                    <!-- Populated dynamically by JavaScript -->
+                </div>
 
+                <!-- Empty State Message -->
+                <div id="cert-empty-state" class="cert-empty-state" style="display: none;">
+                    <div class="empty-icon"><i class="fa-regular fa-folder-open"></i></div>
+                    <h3>No Certificates Found</h3>
+                    <p>No certificates match your search or selected category filter.</p>
+                    <button class="btn btn-primary" id="cert-reset-filters-btn">Reset Filters</button>
                 </div>
             </div>
         </section>
@@ -697,7 +665,7 @@
                     <div class="stat-card reveal-item">
                         <div class="stat-icon-glow bg-blue"></div>
                         <div class="stat-content">
-                            <div class="stat-value"><span class="counter" data-target="3">0</span>+</div>
+                            <div class="stat-value"><span class="counter" data-target="8">0</span>+</div>
                             <div class="stat-label">Major Projects</div>
                         </div>
                     </div>
@@ -706,7 +674,7 @@
                     <div class="stat-card reveal-item">
                         <div class="stat-icon-glow bg-cyan"></div>
                         <div class="stat-content">
-                            <div class="stat-value"><span class="counter" data-target="4">0</span>+</div>
+                            <div class="stat-value"><span class="counter" data-target="10">0</span>+</div>
                             <div class="stat-label">Certifications</div>
                         </div>
                     </div>
@@ -843,6 +811,9 @@
                                 <span class="error-msg" id="error-message">Message cannot be empty</span>
                             </div>
 
+                            <!-- Form Status / Fallback Feedback -->
+                            <div class="form-status-banner" id="form-status-banner" role="alert" style="display: none;"></div>
+
                             <button type="submit" class="btn btn-primary btn-submit magnetic" id="btn-submit-contact">
                                 <span class="btn-text">Send Message</span>
                                 <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
@@ -874,8 +845,10 @@
                 <ul>
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
                     <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certifications">Certificates</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -900,6 +873,83 @@
         </div>
     </div>
 
+    <!-- Demo Video Modal -->
+    <div id="video-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+        <div class="modal-card video-modal-card">
+            <button class="modal-close-btn" id="video-modal-close-btn" aria-label="Close demo video">&times;</button>
+            <div class="modal-body video-modal-body" style="padding: 30px;">
+                <h3 id="video-modal-title" style="margin-bottom: 16px; font-size: 1.3rem;">Project Demo Video</h3>
+                <div class="video-container" id="video-modal-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000;">
+                    <!-- Dynamic iframe or video player -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Description / Details Modal -->
+    <div id="cert-description-modal" class="modal-overlay cert-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+        <div class="modal-card cert-detail-card">
+            <button class="modal-close-btn" id="cert-modal-close-btn" aria-label="Close certificate details">&times;</button>
+            <div class="modal-body cert-modal-body" id="cert-modal-content">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Full Preview Lightbox -->
+    <div id="cert-preview-modal" class="modal-overlay cert-lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="cert-preview-title">
+        <div class="cert-lightbox-container">
+            <!-- Lightbox Header / Controls Bar -->
+            <div class="cert-lightbox-header">
+                <div class="cert-lightbox-info">
+                    <span class="cert-lightbox-badge" id="cert-lightbox-badge">Certificate</span>
+                    <h3 class="cert-lightbox-title" id="cert-preview-title">Certificate Preview</h3>
+                </div>
+                <div class="cert-lightbox-actions">
+                    <!-- Zoom Controls -->
+                    <div class="zoom-controls">
+                        <button class="lightbox-btn" id="cert-zoom-out" title="Zoom Out" aria-label="Zoom Out">
+                            <i class="fa-solid fa-magnifying-glass-minus"></i>
+                        </button>
+                        <span class="zoom-level" id="cert-zoom-level">100%</span>
+                        <button class="lightbox-btn" id="cert-zoom-in" title="Zoom In" aria-label="Zoom In">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i>
+                        </button>
+                        <button class="lightbox-btn" id="cert-zoom-reset" title="Reset Zoom" aria-label="Reset Zoom">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Direct Action Buttons -->
+                    <a href="#" class="lightbox-btn" id="cert-download-btn" download title="Download Original Certificate" aria-label="Download Certificate">
+                        <i class="fa-solid fa-download"></i> <span>Download</span>
+                    </a>
+                    <a href="#" class="lightbox-btn" id="cert-newtab-btn" target="_blank" rel="noopener noreferrer" title="Open in New Tab" aria-label="Open in New Tab">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <button class="lightbox-btn" id="cert-view-desc-from-preview" title="View Description" aria-label="View Description">
+                        <i class="fa-solid fa-circle-info"></i> <span>Details</span>
+                    </button>
+                    <button class="lightbox-close-btn" id="cert-preview-close-btn" aria-label="Close preview">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lightbox Main Preview Viewport -->
+            <div class="cert-lightbox-body" id="cert-lightbox-body">
+                <div class="cert-preview-canvas" id="cert-preview-canvas">
+                    <!-- Dynamic img or iframe loaded here -->
+                </div>
+            </div>
+
+            <!-- Lightbox Footer / Caption -->
+            <div class="cert-lightbox-footer" id="cert-lightbox-footer">
+                <!-- Caption and metadata populated by JS -->
+            </div>
+        </div>
+    </div>
+
     <!-- Contact Success Modal -->
     <div id="success-modal" class="modal-overlay" role="dialog" aria-modal="true">
         <div class="modal-card success-card">
@@ -909,7 +959,7 @@
                 </div>
             </div>
             <h3>Message Sent Successfully!</h3>
-            <p>Thank you for reaching out. Dharshan will review your message and get in touch with you shortly.</p>
+            <p id="success-modal-message">Your query has been forwarded directly to <strong>pdharshanmca@gmail.com</strong>. Dharshan will review your message and get in touch with you shortly.</p>
             <button class="btn btn-primary success-close-btn" id="success-close-btn">Close</button>
         </div>
     </div>

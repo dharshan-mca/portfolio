@@ -1,0 +1,19 @@
+{
+  "name": "dharshan-portfolio",
+  "version": "1.0.0",
+  "description": "Personal Portfolio of Dharshan P - Software Developer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Dharshan P",
+  "license": "ISC"
+}
