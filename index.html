@@ -773,7 +773,7 @@
 
                     <!-- Contact Form -->
                     <div class="contact-form-wrapper reveal-item">
-                        <form id="contact-form" class="contact-form" action="https://formsubmit.co/pdharshanmca@gmail.com" method="POST" novalidate>
+                        <form id="contact-form" class="contact-form" novalidate>
                             <h3>Send a Message</h3>
                             
                             <div class="form-group">
@@ -955,12 +955,20 @@
         <div class="modal-card success-card">
             <div class="success-icon-wrapper">
                 <div class="success-icon-bg">
-                    <i class="fa-solid fa-check"></i>
+                    <i class="fa-regular fa-envelope"></i>
                 </div>
             </div>
-            <h3>Message Sent Successfully!</h3>
-            <p id="success-modal-message">Your query has been forwarded directly to <strong>pdharshanmca@gmail.com</strong>. Dharshan will review your message and get in touch with you shortly.</p>
-            <button class="btn btn-primary success-close-btn" id="success-close-btn">Close</button>
+            <h3 id="success-modal-title">Ready to Send via Email!</h3>
+            <p id="success-modal-message">Your email draft to <strong>pdharshanmca@gmail.com</strong> has been prepared with your query. Choose your preferred email option below if your mail app did not open automatically.</p>
+            <div class="success-modal-actions">
+                <a href="#" id="success-gmail-btn" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-google"></i> Send via Gmail
+                </a>
+                <a href="#" id="success-mailto-btn" class="btn btn-outline">
+                    <i class="fa-solid fa-paper-plane"></i> Open Default Email App
+                </a>
+                <button class="btn btn-secondary success-close-btn" id="success-close-btn">Close</button>
+            </div>
         </div>
     </div>
 

@@ -3588,6 +3588,15 @@ button {
     margin-bottom: 24px;
 }
 
+.success-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.success-modal-actions .btn,
 .success-close-btn {
     width: 100%;
+    justify-content: center;
+    text-decoration: none;
 }

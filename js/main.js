@@ -1199,22 +1199,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             if (projectModal && projectModal.classList.contains('open')) closeModal();
             if (videoModal && videoModal.classList.contains('open')) closeVideoModal();
+            if (successModal && successModal.classList.contains('open')) closeSuccess();
             if (typeof closeAllCertModals === 'function') closeAllCertModals();
         }
     });
 
 
     /* -----------------------------------------------------------------
-      12. Contact Form Validation & Direct Email Forwarding (pdharshanmca@gmail.com)
+      12. Contact Form Validation & Direct Email Sending (pdharshanmca@gmail.com)
     ----------------------------------------------------------------- */
     const CONTACT_RECIPIENT_EMAIL = 'pdharshanmca@gmail.com';
-    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECIPIENT_EMAIL}`;
     const contactForm = document.getElementById('contact-form');
     const successModal = document.getElementById('success-modal');
     const successModalMessage = document.getElementById('success-modal-message');
+    const successGmailBtn = document.getElementById('success-gmail-btn');
+    const successMailtoBtn = document.getElementById('success-mailto-btn');
     const successCloseBtn = document.getElementById('success-close-btn');
     const formStatusBanner = document.getElementById('form-status-banner');
-    const submitContactBtn = document.getElementById('btn-submit-contact');
 
     function buildMailtoUrl(name, email, subject, message) {
         const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject}`);
@@ -1232,35 +1233,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_RECIPIENT_EMAIL)}&su=${mailSubject}&body=${mailBody}`;
     }
 
-    function showFormStatus(text, mailtoUrl, gmailUrl, isInfo = false) {
-        if (!formStatusBanner) return;
-        formStatusBanner.textContent = '';
-        formStatusBanner.appendChild(document.createTextNode(text + ' '));
-        if (gmailUrl) {
-            const gmailLink = document.createElement('a');
-            gmailLink.href = gmailUrl;
-            gmailLink.target = '_blank';
-            gmailLink.rel = 'noopener noreferrer';
-            gmailLink.textContent = 'Send via Gmail';
-            formStatusBanner.appendChild(gmailLink);
-        }
-        if (gmailUrl && mailtoUrl) {
-            formStatusBanner.appendChild(document.createTextNode(' or '));
-        }
-        if (mailtoUrl) {
-            const link = document.createElement('a');
-            link.href = mailtoUrl;
-            link.textContent = 'Open Email App';
-            formStatusBanner.appendChild(link);
-        }
-        formStatusBanner.classList.toggle('is-info', isInfo);
-        formStatusBanner.style.display = 'block';
-    }
-
     function hideFormStatus() {
         if (!formStatusBanner) return;
         formStatusBanner.style.display = 'none';
-        formStatusBanner.innerHTML = '';
+        formStatusBanner.textContent = '';
         formStatusBanner.classList.remove('is-info');
     }
 
@@ -1277,7 +1253,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        contactForm.addEventListener('submit', async (e) => {
+        contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             hideFormStatus();
 
@@ -1321,101 +1297,51 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (!isValid) return;
 
-            const formWrapper = contactForm.closest('.contact-form-wrapper');
-            if (formWrapper) formWrapper.classList.add('sending-form');
-            if (submitContactBtn) submitContactBtn.disabled = true;
-
             const mailtoUrl = buildMailtoUrl(nameVal, emailVal, subjectVal, messageVal);
             const gmailUrl = buildGmailUrl(nameVal, emailVal, subjectVal, messageVal);
 
-            // FormSubmit requires HTTP/HTTPS origin; fallback to email links if opened via file://
-            if (window.location.protocol === 'file:') {
-                if (formWrapper) formWrapper.classList.remove('sending-form');
-                if (submitContactBtn) submitContactBtn.disabled = false;
-                showFormStatus(
-                    'Direct web forwarding requires running via an HTTP/HTTPS URL.',
-                    mailtoUrl,
-                    gmailUrl,
-                    true
-                );
-                return;
+            if (successGmailBtn) successGmailBtn.href = gmailUrl;
+            if (successMailtoBtn) successMailtoBtn.href = mailtoUrl;
+
+            if (successModalMessage) {
+                successModalMessage.textContent = '';
+                successModalMessage.appendChild(document.createTextNode('Your email draft to '));
+                const strongRecipient = document.createElement('strong');
+                strongRecipient.textContent = CONTACT_RECIPIENT_EMAIL;
+                successModalMessage.appendChild(strongRecipient);
+                successModalMessage.appendChild(document.createTextNode(' (from '));
+                const strongSender = document.createElement('strong');
+                strongSender.textContent = emailVal;
+                successModalMessage.appendChild(strongSender);
+                successModalMessage.appendChild(document.createTextNode(') is ready. Click Send via Gmail or Open Default Email App below if it did not launch automatically.'));
             }
 
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-            try {
-                const response = await fetch(FORMSUBMIT_ENDPOINT, {
-                    method: 'POST',
-                    signal: controller.signal,
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        name: nameVal,
-                        email: emailVal,
-                        subject: subjectVal,
-                        message: messageVal,
-                        _replyto: emailVal,
-                        _subject: `Portfolio Inquiry: ${subjectVal}`,
-                        _template: 'table',
-                        _captcha: 'false'
-                    })
-                });
-                clearTimeout(timeoutId);
-
-                const result = await response.json().catch(() => ({}));
-                const isSuccess = response.ok && (result.success === true || result.success === 'true');
-
-                if (isSuccess) {
-                    if (successModalMessage) {
-                        successModalMessage.textContent = '';
-                        successModalMessage.appendChild(document.createTextNode('Your message has been forwarded to '));
-                        const strongRecipient = document.createElement('strong');
-                        strongRecipient.textContent = CONTACT_RECIPIENT_EMAIL;
-                        successModalMessage.appendChild(strongRecipient);
-                        successModalMessage.appendChild(document.createTextNode('. Dharshan will review your query and reply to '));
-                        const strongSender = document.createElement('strong');
-                        strongSender.textContent = emailVal;
-                        successModalMessage.appendChild(strongSender);
-                        successModalMessage.appendChild(document.createTextNode(' shortly.'));
-                    }
-                    successModal.classList.add('open');
-                    document.body.style.overflow = 'hidden';
-                    contactForm.reset();
-                } else {
-                    const serverMsg = result.message || 'Unable to forward via web service right now.';
-                    const friendlyMsg = serverMsg.toLowerCase().includes('activation')
-                        ? `FormSubmit activation is pending for ${CONTACT_RECIPIENT_EMAIL} (check Inbox/Spam for the "Activate Form" link). Meanwhile:`
-                        : `${serverMsg}`;
-                    showFormStatus(friendlyMsg, mailtoUrl, gmailUrl);
-                }
-            } catch (error) {
-                clearTimeout(timeoutId);
-                const errMsg = error.name === 'AbortError'
-                    ? 'The mail server took too long to respond.'
-                    : 'Network error while sending message.';
-                showFormStatus(errMsg, mailtoUrl, gmailUrl);
-            } finally {
-                if (formWrapper) formWrapper.classList.remove('sending-form');
-                if (submitContactBtn) submitContactBtn.disabled = false;
+            if (successModal) {
+                successModal.classList.add('open');
+                document.body.style.overflow = 'hidden';
             }
+
+            contactForm.reset();
+
+            // Launch the user's email client immediately with pre-filled details
+            window.location.href = mailtoUrl;
         });
     }
     
     // Close Success Modal
     function closeSuccess() {
-        successModal.classList.remove('open');
+        if (successModal) successModal.classList.remove('open');
         document.body.style.overflow = 'auto';
     }
     
-    successCloseBtn.addEventListener('click', closeSuccess);
-    successModal.addEventListener('click', (e) => {
-        if (e.target === successModal) {
-            closeSuccess();
-        }
-    });
+    if (successCloseBtn) successCloseBtn.addEventListener('click', closeSuccess);
+    if (successModal) {
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                closeSuccess();
+            }
+        });
+    }
 
 
     /* -----------------------------------------------------------------
