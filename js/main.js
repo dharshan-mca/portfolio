@@ -1224,16 +1224,34 @@ document.addEventListener('DOMContentLoaded', () => {
         return `mailto:${CONTACT_RECIPIENT_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
     }
 
-    function showFormStatus(text, mailtoUrl, isInfo = false) {
+    function buildGmailUrl(name, email, subject, message) {
+        const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject}`);
+        const mailBody = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        );
+        return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_RECIPIENT_EMAIL)}&su=${mailSubject}&body=${mailBody}`;
+    }
+
+    function showFormStatus(text, mailtoUrl, gmailUrl, isInfo = false) {
         if (!formStatusBanner) return;
         formStatusBanner.textContent = '';
         formStatusBanner.appendChild(document.createTextNode(text + ' '));
+        if (gmailUrl) {
+            const gmailLink = document.createElement('a');
+            gmailLink.href = gmailUrl;
+            gmailLink.target = '_blank';
+            gmailLink.rel = 'noopener noreferrer';
+            gmailLink.textContent = 'Send via Gmail';
+            formStatusBanner.appendChild(gmailLink);
+        }
+        if (gmailUrl && mailtoUrl) {
+            formStatusBanner.appendChild(document.createTextNode(' or '));
+        }
         if (mailtoUrl) {
             const link = document.createElement('a');
             link.href = mailtoUrl;
-            link.textContent = `Click here to send directly to ${CONTACT_RECIPIENT_EMAIL}`;
+            link.textContent = 'Open Email App';
             formStatusBanner.appendChild(link);
-            formStatusBanner.appendChild(document.createTextNode(' via your email app.'));
         }
         formStatusBanner.classList.toggle('is-info', isInfo);
         formStatusBanner.style.display = 'block';
@@ -1308,23 +1326,28 @@ document.addEventListener('DOMContentLoaded', () => {
             if (submitContactBtn) submitContactBtn.disabled = true;
 
             const mailtoUrl = buildMailtoUrl(nameVal, emailVal, subjectVal, messageVal);
+            const gmailUrl = buildGmailUrl(nameVal, emailVal, subjectVal, messageVal);
 
-            // FormSubmit requires HTTP/HTTPS origin; fallback to mailto if opened via file://
+            // FormSubmit requires HTTP/HTTPS origin; fallback to email links if opened via file://
             if (window.location.protocol === 'file:') {
                 if (formWrapper) formWrapper.classList.remove('sending-form');
                 if (submitContactBtn) submitContactBtn.disabled = false;
                 showFormStatus(
-                    'Direct web forwarding requires running via http://localhost:8080.',
+                    'Direct web forwarding requires running via an HTTP/HTTPS URL.',
                     mailtoUrl,
+                    gmailUrl,
                     true
                 );
-                window.location.href = mailtoUrl;
                 return;
             }
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
 
             try {
                 const response = await fetch(FORMSUBMIT_ENDPOINT, {
                     method: 'POST',
+                    signal: controller.signal,
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
@@ -1340,6 +1363,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         _captcha: 'false'
                     })
                 });
+                clearTimeout(timeoutId);
 
                 const result = await response.json().catch(() => ({}));
                 const isSuccess = response.ok && (result.success === true || result.success === 'true');
@@ -1362,10 +1386,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     contactForm.reset();
                 } else {
                     const serverMsg = result.message || 'Unable to forward via web service right now.';
-                    showFormStatus(serverMsg, mailtoUrl);
+                    const friendlyMsg = serverMsg.toLowerCase().includes('activation')
+                        ? `FormSubmit activation is pending for ${CONTACT_RECIPIENT_EMAIL} (check Inbox/Spam for the "Activate Form" link). Meanwhile:`
+                        : `${serverMsg}`;
+                    showFormStatus(friendlyMsg, mailtoUrl, gmailUrl);
                 }
             } catch (error) {
-                showFormStatus('Network error while sending message.', mailtoUrl);
+                clearTimeout(timeoutId);
+                const errMsg = error.name === 'AbortError'
+                    ? 'The mail server took too long to respond.'
+                    : 'Network error while sending message.';
+                showFormStatus(errMsg, mailtoUrl, gmailUrl);
             } finally {
                 if (formWrapper) formWrapper.classList.remove('sending-form');
                 if (submitContactBtn) submitContactBtn.disabled = false;
